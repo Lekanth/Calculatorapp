@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Arithmetic Calculator</title>
+    <!-- In Spring Boot, / means the static folder automatically -->
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="Container">
+    <h1>Calculator</h1>
+    <!-- Added / to the action path -->
+    <form action="/calculate" method="POST">
+        <!-- Added name="num1" and name="num2" so your Java code can read them -->
+        <input type="number" name="num1" step="any" placeholder="NUMBER 1" required>
+        <input type="number" name="num2" step="any" placeholder="NUMBER 2" required>
+
+        <div class="button">
+            <!-- Values must match exactly what's inside your Java switch expression -->
+            <button type="submit" name="operation" value="add">ADD(+)</button>
+            <button type="submit" name="operation" value="subtract">SUB(-)</button>
+            <button type="submit" name="operation" value="multiply">MUL(x)</button>
+            <button type="submit" name="operation" value="divide">DIV(/)</button>
+        </div>
+
+        <!-- Fixed the Thymeleaf syntax here by adding the missing $ sign -->
+        <div class="result" th:if="${result != null}">
+            <h3>Result: <span th:text="${result}">0</span></h3>
+        </div>
+    </form>
+</div>
+</body>
+</html>
